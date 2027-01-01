@@ -1,0 +1,44 @@
+{
+  "1": [
+    { "q": "Owning a share means you:", "a": ["own part of the company", "lent the company money", "work there"], "why": "A share is a small piece of ownership." },
+    { "q": "A limit order:", "a": ["fills only at your price or better", "fills at any price", "never fills"], "why": "It waits for your price, and may not fill at all." },
+    { "q": "A market order:", "a": ["takes the price available now", "waits for your price", "guarantees a profit"], "why": "You get speed, not control over the price." },
+    { "q": "After you buy shares, they are held in your:", "a": ["demat account", "trading account", "email"], "why": "The trading account places orders. The demat account holds shares." },
+    { "q": "When many more people want to buy than sell, the price:", "a": ["tends to rise", "tends to fall", "cannot change"], "why": "Buyers have to offer more to find a seller." }
+  ],
+  "2": [
+    { "q": "Open 100, close 92. The candle is:", "a": ["red", "green"], "why": "It closed below its open." },
+    { "q": "Higher highs and higher lows mean:", "a": ["an uptrend", "a downtrend", "no trend"], "why": "Each dip stops above the last one." },
+    { "q": "The thick body of a candle runs from:", "a": ["open to close", "high to low", "yesterday to today"], "why": "The wicks show the high and the low." },
+    { "q": "A long upper wick shows that price:", "a": ["went up there and was pushed back", "will go there again", "never went there"], "why": "It records what happened, not what comes next." },
+    { "q": "Support is:", "a": ["an area where falling prices have often stopped", "an exact price that cannot break", "the highest price of the day"], "why": "It is a zone, and it can break." }
+  ],
+  "3": [
+    { "q": "₹50,000, 1% risk, entry ₹100, stop ₹95. The quantity is:", "a": ["100", "500", "50"], "why": "1% is ₹500. You risk ₹5 a share. 500 ÷ 5 = 100." },
+    { "q": "You lose 30%. To get back to where you started you need about:", "a": ["43%", "30%", "60%"], "why": "₹7,000 has to grow by ₹3,000, which is about 43%." },
+    { "q": "A stop-loss:", "a": ["limits a loss, but may fill at a worse price", "guarantees your exact exit price", "means you cannot lose"], "why": "In a fast market, price can jump past your stop." },
+    { "q": "You risk ₹10 a share and your target is ₹20 above entry. Risk-reward is:", "a": ["1 to 2", "2 to 1", "1 to 1"], "why": "You could earn twice what you risk." },
+    { "q": "\"Everyone's buying. Don't miss it!\" This plays on:", "a": ["FOMO", "support", "position size"], "why": "Fear of missing out makes people skip the sums." }
+  ],
+  "4": [
+    { "q": "The average of closes 100, 102, 104, 103 and 106 is:", "a": ["103", "104", "106"], "why": "They add up to 515. 515 ÷ 5 = 103." },
+    { "q": "RSI is above 70. That means:", "a": ["often called overbought, but price can stay there", "price must fall now", "the company is failing"], "why": "It describes the recent past. It is not an order to sell." },
+    { "q": "Price is falling towards your stop. You should:", "a": ["leave the stop where it is", "move the stop further away", "buy more"], "why": "You chose that stop with a clear head." },
+    { "q": "Which one shows how many shares changed hands?", "a": ["Volume", "MACD", "RSI"], "why": "MACD and RSI are worked out from price." },
+    { "q": "The chart is in a clear downtrend and you can only buy. The best move is often to:", "a": ["skip it", "buy a lot, because it is cheap", "buy without a stop"], "why": "No trade is also a decision." }
+  ],
+  "5": [
+    { "q": "At 500x leverage, a move of 0.2% against you:", "a": ["can wipe out your deposit", "costs you 0.2%", "changes nothing"], "why": "0.2% × 500 = 100%." },
+    { "q": "A forex app is not on RBI's Alert List. That means:", "a": ["nothing yet. Check the authorised list too", "RBI has authorised it", "it is safe for small amounts"], "why": "RBI says the Alert List is not complete." },
+    { "q": "\"Guaranteed 5% a day\" is:", "a": ["a warning sign", "normal for forex", "a SEBI-approved offer"], "why": "Nobody can guarantee returns from trading." },
+    { "q": "An app asks you to pay a \"tax\" before you can withdraw. You should:", "a": ["stop paying and report it", "pay it quickly", "deposit more to unlock it"], "why": "It is a common scam. Call 1930 or report it on cybercrime.gov.in." },
+    { "q": "In India, gains on crypto are taxed at:", "a": ["30%, plus surcharge and cess", "0%", "5%"], "why": "1% is also deducted at source on transfers." }
+  ],
+  "6": [
+    { "q": "Your account falls from ₹1,00,000 to ₹90,000. The drawdown is:", "a": ["10%", "11%", "90%"], "why": "It is measured from the highest point." },
+    { "q": "Ten trades break even before charges of ₹20 each. You are:", "a": ["down ₹200", "exactly even", "up ₹200"], "why": "Charges apply whether you win or lose." },
+    { "q": "A trading plan is written:", "a": ["before you trade", "after a big loss", "only when you are winning"], "why": "You decide with a clear head, then follow it." },
+    { "q": "Four winners at twice your risk, six losers at once your risk. Before charges you are:", "a": ["ahead", "behind", "exactly even"], "why": "8 − 6 = 2 times your risk." },
+    { "q": "You should never trade with:", "a": ["borrowed money", "a stop-loss", "a small size"], "why": "If the trade fails you still owe the loan." }
+  ]
+}

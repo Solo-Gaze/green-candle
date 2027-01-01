@@ -1,0 +1,121 @@
+.videoapp { height: 100%; overflow: auto; color: var(--ink); }
+.videoapp .icon { width: 24px; height: 24px; fill: currentColor; display: block; }
+
+/* player */
+.videoapp.player { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; padding: 14px clamp(12px, 2.5vw, 28px); outline: 0; }
+.videoapp .about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.videoapp .about h2 { font: 700 22px/1.15 var(--disp); margin: 0; }
+.videoapp .about p { color: var(--soft); font-size: 15px; margin: 0; }
+.videoapp .theatre { flex: 1 1 auto; min-height: 200px; container-type: size; display: grid; place-items: center; }
+.videoapp .stage { position: relative; width: min(100cqw, 177.78cqh); aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--line); overflow: hidden; cursor: pointer; }
+/* the lines of an old screen */
+.videoapp :is(.stage, .thumb)::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .16) 2px 4px); }
+.videoapp .poster .frame { filter: blur(7px); opacity: .55; }
+.videoapp .bigplay { position: absolute; inset: 0; margin: auto auto 12px; width: 60px; height: 60px; padding: 0; border: 2px solid var(--ink); background: var(--glass); color: var(--ink); display: grid; place-items: center; }
+.videoapp .bigplay:hover { background: var(--glass-3); }
+.videoapp .bigplay .icon { width: 30px; height: 30px; }
+.videoapp .poster .bigplay { margin: auto; width: 88px; height: 88px; }
+.videoapp .poster .bigplay .icon { width: 42px; height: 42px; }
+.videoapp .subs { margin: 0 auto; max-width: 64ch; min-height: 2lh; font-size: 19px; line-height: 1.4; text-align: center; text-wrap: pretty; }
+
+.videoapp .bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; padding: 4px 8px; background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--r-s); }
+.videoapp .scrub { order: 1; flex: 1 1 260px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.videoapp .scrub > div { position: relative; flex: 1; height: 44px; margin: 0 8px; } /* the ends of the track sit under the middle of the thumb */
+.videoapp .scrub i { position: absolute; top: 19px; height: 6px; border-right: 3px solid transparent; }
+.videoapp .scrub i:last-of-type { border: 0; }
+.videoapp .scrub i::before { content: ''; position: absolute; inset: 0; background: var(--soft); opacity: .4; }
+.videoapp .scrub b { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.videoapp .scrub input { position: absolute; inset: 0 -8px; width: calc(100% + 16px); height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; border-radius: var(--r-s); }
+.videoapp .scrub input::-webkit-slider-thumb { appearance: none; width: 10px; height: 24px; background: var(--ink); }
+.videoapp .scrub input::-moz-range-thumb { width: 10px; height: 24px; border: 0; border-radius: 0; background: var(--ink); }
+.videoapp .scrub input::-moz-range-track { background: none; }
+.videoapp .keys { display: flex; gap: 2px; }
+.videoapp .keys + .keys, .videoapp .finish { order: 1; }
+.videoapp .keys button { min-width: 46px; height: 44px; padding: 0 8px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink); font-size: 16px; display: grid; place-items: center; }
+.videoapp .keys button:hover { background: var(--glass-3); }
+.videoapp .keys [aria-pressed=false] { color: var(--soft); opacity: .7; }
+.videoapp .finish { display: flex; align-items: center; gap: 8px; }
+.videoapp .finish p { color: var(--soft); font-size: 15px; margin: 0; }
+
+/* pictures, on a canvas of about 640 by 360 */
+.videoapp .frame { position: absolute; inset: 0; overflow: hidden; }
+.videoapp .canvas { container-type: size; transform-origin: 0 0; padding: 16px 20px; display: grid; grid-template-rows: minmax(0, 1fr); align-items: center; }
+.videoapp .squares { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 6%, 44px); height: 100%; min-height: 0; }
+.videoapp .squares > div { height: 100%; max-width: 62%; aspect-ratio: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-content: center; }
+.videoapp .squares i { aspect-ratio: 1; background: var(--ink); opacity: .07; }
+.videoapp .squares .on { opacity: .34; }
+.videoapp .squares .mine { background: var(--up); opacity: 1; box-shadow: 0 0 22px 3px var(--up); }
+.videoapp .squares p { margin: 0; font: 600 20px/1.25 var(--disp); max-width: 8em; }
+.videoapp .squares span, .videoapp .squares b { display: block; }
+.videoapp .squares b { color: var(--up); }
+.videoapp .boxes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-height: 40cqh; }
+.videoapp .boxes li { position: relative; flex: 1 1 136px; min-height: 24cqh; padding: 8px 14px; display: grid; gap: 2px; align-content: center; border: 1px solid var(--line); }
+.videoapp .boxes:has(li:nth-child(5)) li { flex-basis: max(136px, 30%); }
+.videoapp .boxes li::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--glass-3); opacity: var(--in); }
+.videoapp .boxes li > * { position: relative; opacity: var(--in); translate: 0 calc((1 - var(--in)) * 8px); }
+.videoapp .boxes b { font: 700 clamp(18px, 3.6cqw, 22px)/1.15 var(--disp); }
+.videoapp .boxes span { color: var(--soft); font-size: 15px; line-height: 1.3; }
+.videoapp .meters { display: grid; gap: 20px; }
+.videoapp .meters span { display: block; margin-bottom: 6px; font: 600 18px/1.2 var(--disp); }
+.videoapp .meters p { margin: 0; background: var(--glass-2); }
+.videoapp .meters i { display: block; height: clamp(30px, 13cqh, 52px); background: var(--ink); }
+.videoapp .meters .up { background: var(--up); } .videoapp .meters .down { background: var(--down); }
+.videoapp .forming { height: 100%; min-height: 0; }
+.videoapp .bigcandle { display: block; width: 100%; height: 100%; max-width: none; margin: 0; background: none; border: 0; }
+.videoapp .bigcandle .ohlc { fill: var(--ink); font: 600 17px var(--disp); }
+/* The four price names arrive one by one: open, high, low, close. */
+.videoapp .bigcandle g { opacity: calc(var(--late) * 4 - var(--i, 0)); }
+.videoapp .bigcandle g:nth-of-type(1) { --i: 1; } .videoapp .bigcandle g:nth-of-type(2) { --i: 2; } .videoapp .bigcandle g:nth-of-type(4) { --i: 3; }
+
+.videoapp .chart { background: none; border: 0; overflow: visible; }
+.videoapp .chart svg { display: block; overflow: visible; }
+.videoapp .chart text { fill: var(--soft); font-size: 13px; }
+.videoapp .chart .lname, .videoapp .chart .swing { fill: currentColor; font-weight: 600; font-size: 14px; paint-order: stroke; stroke: rgb(0 0 0 / .75); stroke-width: 4px; }
+.videoapp .chart .swing { fill: var(--ink); }
+.videoapp .chart .tag rect { fill: rgb(0 0 0 / .75); stroke: currentColor; }
+.videoapp .chart .tag text { fill: currentColor; font-weight: 600; }
+
+/* library */
+.videoapp.library { padding: 16px clamp(14px, 3vw, 32px) 32px; }
+.videoapp .tabs { display: flex; gap: 6px; margin-bottom: 18px; }
+.videoapp .tabs button { min-height: 44px; padding: 6px 18px; border: 0; border-radius: var(--r-s); background: none; color: var(--soft); font: 600 19px/1.2 var(--disp); }
+.videoapp .tabs button:hover { background: var(--glass-3); }
+.videoapp .tabs [aria-pressed=true] { background: var(--glass-2); color: var(--ink); }
+.videoapp .videos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 24px 20px; }
+.videoapp .videos li { position: relative; }
+.videoapp .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-s); background: rgb(0 0 0 / .62); }
+.videoapp .videos button { width: 100%; padding: 10px 2px 0; border: 0; background: none; color: inherit; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.videoapp .videos button:disabled { opacity: 1; color: var(--soft); }
+.videoapp .videos button::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-s); } /* the whole tile is the button */
+.videoapp .videos button:focus-visible { outline: 0; }
+.videoapp .videos button:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 3px; }
+.videoapp .videos button:hover:not(:disabled)::after { background: var(--glass-3); opacity: .35; }
+.videoapp .videos b { grid-column: 1 / -1; font: 700 18px/1.2 var(--disp); }
+.videoapp .videos button span { color: var(--soft); font-weight: 400; font-size: 15px; }
+.videoapp .locked .frame { filter: blur(6px); opacity: .45; }
+.videoapp .locked .icon { position: absolute; inset: 0; margin: auto; width: 34px; height: 34px; }
+.videoapp .wordlist { margin: 0; columns: 320px; column-gap: 40px; }
+.videoapp .wordlist div { break-inside: avoid; padding-bottom: 16px; }
+.videoapp .wordlist dt { font: 700 19px/1.25 var(--disp); }
+.videoapp .wordlist dd { margin: 0; color: var(--soft); max-width: 50ch; }
+
+@media (max-width: 640px) {
+  .videoapp.player { padding: 10px 12px 12px; gap: 8px; }
+  .videoapp .theatre { margin: 0 -12px; }
+  .videoapp .stage { width: 100cqw; height: min(100cqh, 125cqw); aspect-ratio: auto; border-radius: 0; }
+  .videoapp .subs { font-size: 17px; text-align: left; min-height: 4lh; margin: 0; }
+  .videoapp .scrub { order: -1; flex-basis: 100%; }
+  .videoapp .finish { flex: 1 0 100%; flex-wrap: wrap; padding-bottom: 4px; }
+  .videoapp .finish p { flex-basis: 100%; }
+  .videoapp .finish button { flex: 1; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .videoapp.player { display: grid; grid-template: 'stage about' auto 'stage subs' minmax(0, 1fr) 'bar bar' auto / minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 16px; padding: 8px 14px; }
+  .videoapp .theatre { grid-area: stage; min-height: 170px; }
+  .videoapp .about { grid-area: about; }
+  .videoapp .subs { grid-area: subs; font-size: 17px; text-align: left; margin: 0 0 52px; min-height: 0; overflow: auto; }
+  .videoapp .bar { grid-area: bar; }
+  .videoapp .finish { position: absolute; right: 0; bottom: calc(100% + 8px); max-width: 44%; }
+  .videoapp .finish button { padding-inline: 12px; white-space: nowrap; }
+  .videoapp .finish:has(.main) p { display: none; }
+}

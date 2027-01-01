@@ -1,0 +1,101 @@
+/* The trading app. Parts that other screens also show (.chart, .bigcandle, .journal, .ledger, .paidbar) are not scoped. */
+
+/* chart. --ground is the window colour without its transparency, for what must cover the candles. */
+.chart, .tradeapp { --ground: rgb(from var(--glass) r g b / 1); }
+.chart { background: rgb(from var(--glass) r g b / .6); border: 1px solid var(--line); border-radius: var(--r-s); overflow: hidden; position: relative; }
+.chart svg { shape-rendering: crispEdges; display: block; position: absolute; top: 0; left: 0; } .chart .tap { cursor: crosshair; touch-action: pan-y; }
+.chart text { font-size: 13px; font-weight: 500; fill: var(--soft); }
+.chart .lname, .chart .swing { fill: currentColor; font-weight: 600; paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: round; }
+.chart .swing { fill: var(--ink); }
+.chart .tag rect { fill: currentColor; } .chart .tag text { fill: var(--ground); font-weight: 600; }
+.bigcandle { width: min(520px, 100%); margin-inline: auto; display: block; background: rgb(from var(--glass) r g b / .6); border: 1px solid var(--line); border-radius: var(--r-s); }
+.bigcandle .ohlc { font-size: 17px; font-weight: 600; fill: var(--ink); }
+
+/* account book and money */
+.journal { list-style: none; margin: 0; padding: 0; }
+.journal li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.journal span { font-weight: 600; } .journal p { grid-column: 1 / -1; color: var(--soft); } .journal .jot { color: var(--violet); }
+.paidbar { height: 14px; background: var(--glass-3); overflow: hidden; } .paidbar i { display: block; height: 100%; background: var(--up); }
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger :is(th, td) { padding: 9px 0; border-bottom: 1px solid var(--line); } .ledger th { text-align: left; font-weight: 400; } .ledger td { text-align: right; white-space: nowrap; }
+.ledger tfoot :is(th, td) { font-weight: 700; border-bottom: 4px double var(--line); }
+
+/* window body */
+.tradeapp { height: 100%; display: flex; flex-direction: column; } .tradeapp * { scrollbar-width: thin; }
+.tradeapp nav { display: flex; gap: 4px; padding: 8px 12px 0; }
+.tradeapp nav button { border: 0; background: none; color: var(--soft); padding: 4px 14px; }
+.tradeapp nav button:hover { color: var(--ink); } .tradeapp nav [aria-current] { background: var(--glass-3); color: var(--ink); }
+.tradeapp .view { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px 12px; }
+.tradeapp .narrow { max-width: 680px; margin: 0 auto; padding-block: 12px; } .tradeapp .narrow form { max-width: 320px; }
+.tradeapp .soft { font-size: 15px; }
+.tradeapp .unseen { display: inline-block; width: 1px; margin-right: -1px; height: 1em; overflow: hidden; white-space: nowrap; vertical-align: top; opacity: 0; }
+
+/* chart on the left, ticket on the right */
+.tradeapp .desk { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) 350px; gap: 12px; height: 100%; align-items: stretch; scroll-margin-top: 10px; }
+.tradeapp .market { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+.tradeapp .market > * { flex: none; }
+.tradeapp .market > .chart { flex: 1 0 0; }
+.tradeapp .deskhead { display: flex; flex-wrap: wrap; justify-content: start; align-items: center; gap: 4px 28px; }
+.tradeapp .market h2 { font-size: 21px; } .tradeapp .deskhead .soft { line-height: 1.3; }
+.tradeapp .lastprice { display: grid; font-size: 15px; line-height: 1.3; } .tradeapp .lastprice b { font-size: 21px; line-height: 1.1; }
+.tradeapp .money { margin-left: auto; } .tradeapp .money b { color: var(--ink); font-size: 17px; }
+.tradeapp .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.tradeapp .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tradeapp .chips button { padding: 4px 12px; font-size: 15px; }
+.tradeapp .market button:focus-visible { outline-offset: -2px; }
+
+/* The groups scroll when the window is short. The risk line and the button below them never do. */
+.tradeapp .ticket { display: flex; flex-direction: column; gap: 14px; padding: 12px 16px; overflow-y: auto; background: var(--glass-2); border: 1px solid var(--line); border-radius: var(--r-s); }
+.tradeapp .ticket > button { align-self: start; } .tradeapp .ticket .bigscore { font-size: 36px; }
+.tradeapp :is(.ticket > form:has(.parts), .result) { display: flex; flex-direction: column; flex: 1; gap: 0; min-height: 0; }
+.tradeapp .parts { min-height: 0; overflow-y: auto; display: grid; gap: 10px; align-content: start; padding-bottom: 10px; }
+.tradeapp .part { display: grid; gap: 9px; }
+.tradeapp .part + .part { border-top: 1px solid var(--line); padding-top: 10px; }
+.tradeapp .commit { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.tradeapp .commit .row { flex-wrap: nowrap; } .tradeapp .commit .main { flex: 1; } .tradeapp .commit .quiet { white-space: nowrap; }
+.tradeapp .ticket :is(label, .note, .quiet) { font-size: 15px; line-height: 1.3; } .tradeapp .ticket legend { line-height: 1.2; } .tradeapp .ticket .note { padding: 8px 12px; }
+.tradeapp fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tradeapp .pick { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 1px 10px; border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer; }
+.tradeapp .pick:hover { background: var(--glass-3); } .tradeapp .pick:has(:checked) { background: var(--glass-3); border-color: var(--ink); }
+.tradeapp .pick:has(:focus-visible) { outline: 2px solid var(--violet); outline-offset: -2px; } .tradeapp .pick input { outline: 0; width: 18px; height: 18px; }
+.tradeapp .either { display: grid; grid-template-columns: 1fr 1fr; }
+.tradeapp .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .tradeapp .fields:has(:nth-child(4)) { grid-template-columns: 1fr 1fr; }
+.tradeapp .fields .aim input { border-color: var(--violet); }
+
+.tradeapp .checks { list-style: none; margin: 0; padding: 0; }
+.tradeapp .checks li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.tradeapp .checks span { padding: 0 8px; border-radius: var(--r-s); font-weight: 600; background: var(--up-wash); color: var(--up); }
+.tradeapp .checks .miss span { background: var(--down-wash); color: var(--down); } .tradeapp .checks p { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; color: var(--soft); }
+
+/* tasks */
+.tradeapp .market > .bigcandle { flex: 1 1 0; min-height: 150px; width: 100%; }
+.tradeapp .slide { grid-template-columns: 1fr auto; row-gap: 0; } .tradeapp .slide input { grid-column: 1 / -1; } .tradeapp .slide output { font-weight: 700; font-size: 17px; }
+.tradeapp .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0; }
+.tradeapp .facts div { background: var(--glass-2); padding: 12px 16px; border-radius: var(--r-s); } .tradeapp .facts dt { color: var(--soft); } .tradeapp .facts dd { margin: 0; font: 700 28px/1.1 var(--disp); }
+/* The scam app in the story brings its own loud colours, so nobody takes it for the real one. */
+.tradeapp .fakeapp { background: #14082e; color: #fff; padding: 20px; border-radius: 26px; width: min(400px, 100%); margin: auto; display: grid; gap: 8px; }
+.tradeapp .fakeapp .brand { font: 800 30px/1 var(--disp); color: #ffe14d; margin-bottom: 4px; }
+.tradeapp .fakeapp button { background: #2c1560; border: 3px solid transparent; text-align: left; border-radius: 12px; min-height: 48px; }
+.tradeapp .fakeapp .ret { background: #14713f; font-size: 21px; } .tradeapp .fakeapp .rush { background: #b3122c; } .tradeapp .fakeapp .lev { background: #6b2bd9; }
+.tradeapp .fakeapp button:hover { background: #3d2080; }
+.tradeapp .fakeapp .found { border-color: #ffe14d; } .tradeapp .fakeapp .fine { opacity: .6; }
+
+@media (min-width: 861px) and (pointer: fine) { .tradeapp :is(button, input:not([type=radio], [type=range]), .pick) { min-height: 38px; } }
+@media (max-width: 1099px) { .tradeapp .desk { grid-template-columns: minmax(0, 1fr) 320px; } .tradeapp .deskhead { column-gap: 18px; } .tradeapp .ticket { padding-inline: 12px; } .tradeapp .ticket .pick { font-size: 14px; padding-inline: 8px; } .tradeapp .chips button { padding-inline: 10px; } }
+@media (max-height: 560px) {
+  .tradeapp nav { padding-top: 4px; } .tradeapp .view { padding-block: 6px 8px; } .tradeapp .market { gap: 6px; }
+  .tradeapp .deskhead { display: grid; grid-template-columns: auto 1fr; gap: 0 18px; } .tradeapp .deskhead > :first-child { grid-row: span 2; }
+  .tradeapp .lastprice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; white-space: nowrap; } .tradeapp .money { margin: 0; line-height: 1.3; } .tradeapp .tools { row-gap: 4px; }
+  .tradeapp .market .question { font-size: 17px; line-height: 1.35; } .bigcandle .ohlc { font-size: 22px; }
+  .tradeapp :is(.commit, .parts, .ticket) { gap: 8px; } .tradeapp .commit { padding-top: 8px; }
+}
+@media (max-width: 860px) and (orientation: portrait) {
+  .tradeapp .desk { display: block; height: auto; }
+  .tradeapp .market { overflow: visible; margin-bottom: 12px; } .tradeapp .market > .chart { flex: none; flex-basis: 38svh; }
+  .tradeapp .market > .bigcandle { flex: none; } .tradeapp .narrow form { max-width: none; }
+  .tradeapp .lastprice { margin-left: auto; text-align: right; } .tradeapp .money { width: 100%; }
+  .tradeapp :is(.ticket, .parts) { overflow: visible; } .tradeapp .ticket { gap: 10px; }
+  .tradeapp form .commit, .tradeapp .signs .ticket { position: sticky; bottom: -12px; background: var(--ground); }
+  .tradeapp .parts :is(input, button) { scroll-margin-bottom: 200px; } /* clear of the fixed footer when focused */
+  .tradeapp form .commit { margin: 0 -12px -12px; padding: 10px 12px 12px; border-radius: 0 0 var(--r-s) var(--r-s); }
+}

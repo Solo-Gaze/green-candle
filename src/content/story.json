@@ -1,0 +1,228 @@
+{
+  "chapters": [
+    {
+      "title": "The letter",
+      "month": 0,
+      "steps": [
+        { "title": true },
+        { "say": "Night. Your room. Voices from outside the door." },
+        { "who": "Mom", "mood": "worried", "say": "The bank sent another letter." },
+        { "who": "Dad", "mood": "worried", "say": "I know. I'll manage." },
+        { "who": "Mom", "mood": "worried", "say": "How? Your salary barely covers the house." },
+        { "say": "Later, looking for an old newspaper, you find the letter underneath the pile." },
+        { "letter": true, "say": "₹3,00,000 due, interest included. ₹10,000 a month for 24 months, then a last instalment of ₹60,000." },
+        { "who": "me", "mood": "worried", "say": "I want to help. But how?" },
+        { "sound": "knock", "say": "A knock. Ravi Uncle from next door is at the window." },
+        { "who": "Ravi", "say": "You've been staring at that computer for an hour. Looking for money in it?" },
+        { "who": "me", "say": "People make money in the stock market, right?" },
+        { "who": "Ravi", "say": "Some do. Most lose it. I'll teach you, on one condition: no real money until I say so." },
+        {
+          "choice": [
+            { "label": "Deal.", "story": 5, "set": { "deal": true } },
+            { "label": "How long will that take?", "set": { "deal": false } }
+          ]
+        },
+        { "if": { "deal": true }, "who": "Ravi", "mood": "happy", "say": "Good. I was a broker for thirty years. I have seen that promise broken more often than kept." },
+        { "if": { "deal": false }, "who": "Ravi", "say": "Longer than you want. That's the first lesson." },
+        { "who": "Ravi", "say": "Take this too. My last account book, still empty. Whatever you do in there, write it in here." }
+      ]
+    },
+    {
+      "title": "What is a market?",
+      "month": 0,
+      "steps": [
+        { "title": true },
+        { "who": "Ravi", "say": "Before you buy anything, know what you are buying." },
+        { "lesson": "shares" },
+        { "who": "Ravi", "say": "A market order takes whatever price is there. A limit order waits for your price. Try both." },
+        { "task": "firstTrade" },
+        { "say": "The door opens a little. Dad has been watching the screen." },
+        { "who": "Dad", "mood": "worried", "say": "Gambling. That's what this is." },
+        {
+          "choice": [
+            { "label": "It's not, if I learn it.", "set": { "dad": "firm" } },
+            { "label": "Maybe. Let me find out.", "set": { "dad": "open" } },
+            { "label": "Say nothing", "set": { "dad": "silent" } }
+          ]
+        },
+        { "if": { "dad": "firm" }, "who": "Dad", "mood": "worried", "say": "I said the same thing about the shop." },
+        { "if": { "dad": "open" }, "who": "Dad", "say": "Then find out on paper. Not with money." },
+        { "if": { "dad": "silent" }, "say": "Dad waits a moment. Then he closes the door." },
+        { "quiz": "1" }
+      ]
+    },
+    {
+      "title": "Reading candles",
+      "month": 0,
+      "steps": [
+        { "title": true },
+        { "who": "Ravi", "say": "A price chart is a diary. Each candle is one entry. Learn to read one before you read fifty." },
+        { "lesson": "candle" },
+        { "task": "buildCandle" },
+        { "lesson": "trends" },
+        { "task": "markLevels" },
+        { "say": "Mom comes in with tea and looks over your shoulder." },
+        { "who": "Mom", "say": "Red and green. Like traffic lights?" },
+        { "who": "me", "mood": "happy", "say": "Sort of. But green doesn't always mean go." },
+        { "who": "Mom", "say": "I've started taking tailoring orders again. Your father has asked for weekend shifts. Together that's ten thousand a month." },
+        { "who": "me", "say": "That covers the instalments." },
+        { "who": "Mom", "mood": "worried", "say": "All but the last one. Sixty thousand, two years from now. Drink your tea." },
+        { "quiz": "2" }
+      ]
+    },
+    {
+      "title": "The tip",
+      "month": 0,
+      "steps": [
+        { "title": true },
+        { "say": "Two weeks of practice, and you have been doing well. Your phone buzzes." },
+        { "who": "Vicky", "mood": "happy", "phone": true, "sound": "buzz", "say": "Rocket Motors will double this week. Everyone's buying. Don't miss it!" },
+        { "who": "Ravi", "phone": true, "say": "No real money yet. Remember our deal." },
+        {
+          "choice": [
+            {
+              "label": "Buy with ₹10,000 of savings",
+              "story": -35,
+              "set": { "tip": true },
+              "ledger": { "label": "Rocket Motors, Vicky's tip", "amount": -3000 }
+            },
+            { "label": "Refuse", "story": 15, "set": { "tip": false } }
+          ]
+        },
+        { "if": { "tip": true }, "sound": "stop", "say": "By Friday the price is down 30%. Your ₹10,000 is worth ₹7,000. You sell." },
+        { "if": { "tip": true }, "who": "me", "mood": "worried", "say": "Three thousand rupees. Gone. That's a month of tuition." },
+        { "if": { "tip": true }, "who": "Ravi", "say": "To get it back from ₹7,000, you now need about 43%, not 30%. That's why protecting money comes first." },
+        { "if": { "tip": false }, "who": "Vicky", "mood": "happy", "phone": true, "sound": "buzz", "say": "Suit yourself. Enjoy the tuition money, teacher." },
+        { "if": { "tip": false }, "say": "A week later, you watch Rocket Motors crash." },
+        { "if": { "tip": false }, "who": "Vicky", "mood": "worried", "phone": true, "sound": "buzz", "say": "Put in ten thousand, seven left. It only has to go up 30% to come back, right?" },
+        { "if": { "tip": false }, "who": "Ravi", "say": "About 43%, not 30%. Seven thousand has to find three thousand more. That's why protecting money comes first." },
+        { "lesson": "stopLoss" },
+        { "task": "sizeTrades" },
+        { "quiz": "3" }
+      ]
+    },
+    {
+      "title": "Slow and steady",
+      "month": 6,
+      "steps": [
+        { "title": true },
+        { "say": "Six months pass. ₹18,000 of tuition money has gone into your savings, and the family has paid the bank ₹60,000." },
+        { "who": "Ravi", "say": "You may trade real money now. Small. One percent at risk, never more." },
+        { "lesson": "indicators" },
+        { "lesson": "entryExit" },
+        { "task": "realTrades" },
+        { "say": "It is late. Dad has noticed you writing in the red book every night." },
+        { "if": { "dad": "firm" }, "who": "Dad", "say": "You told me it isn't gambling, if you learn it." },
+        { "if": { "dad": "open" }, "who": "Dad", "say": "You said you would find out." },
+        { "if": { "dad": "silent" }, "who": "Dad", "say": "You never answered me, that first night." },
+        { "who": "Dad", "say": "What's in the book?" },
+        { "who": "me", "say": "Every trade. Why I took it, and what went wrong." },
+        { "say": "Dad turns a few pages. He doesn't say anything for a long time." },
+        { "who": "Dad", "mood": "worried", "say": "I never wrote down anything for the shop." },
+        { "quiz": "4" }
+      ]
+    },
+    {
+      "title": "New temptations",
+      "month": 12,
+      "steps": [
+        { "title": true },
+        { "say": "One year since the letter. The debt is down to ₹1,80,000. Vicky has been quiet for months." },
+        { "who": "Vicky", "mood": "happy", "phone": true, "sound": "buzz", "say": "Forget stocks. This forex app gives 500x. I made ₹80,000 yesterday!" },
+        { "who": "me", "say": "Five hundred times what?" },
+        { "lesson": "forex" },
+        { "lesson": "crypto" },
+        { "who": "Vicky", "mood": "happy", "phone": true, "sound": "buzz", "say": "Here, look at the app yourself. Use my code." },
+        { "task": "spotSigns" },
+        {
+          "choice": [
+            {
+              "label": "Deposit ₹5,000 anyway",
+              "story": -35,
+              "set": { "app": true },
+              "ledger": { "label": "ZoomFX 500, deposit never returned", "amount": -5000 }
+            },
+            { "label": "Check RBI's lists first", "story": 15, "set": { "app": false } }
+          ]
+        },
+        { "if": { "app": true }, "say": "Within an hour the app shows a profit. When you try to withdraw, it asks for a 20% \"tax\" first. The ₹5,000 is gone." },
+        { "if": { "app": true }, "who": "Ravi", "mood": "worried", "say": "It was on RBI's Alert List all along. Two minutes to check." },
+        { "if": { "app": false }, "say": "ZoomFX 500 is on RBI's Alert List of unauthorised platforms." },
+        { "who": "me", "say": "And if it hadn't been on the list?" },
+        { "who": "Ravi", "say": "Still no. The Alert List is never complete. RBI also lists the platforms it has authorised. If a name isn't there, stay out." },
+        { "say": "Three weeks later, past midnight, your phone buzzes." },
+        { "who": "Vicky", "mood": "worried", "phone": true, "sound": "buzz", "say": "They won't let me withdraw. I lost everything." },
+        {
+          "choice": [
+            { "label": "Help Vicky report it", "story": 10, "set": { "helped": true } },
+            { "label": "Put the phone down", "story": -5, "set": { "helped": false } }
+          ]
+        },
+        { "if": { "helped": true }, "who": "me", "phone": true, "say": "Call 1930 now and report it on cybercrime.gov.in. Then call your bank. Then come over, and bring a notebook." },
+        { "if": { "helped": false }, "sound": "buzz", "say": "It buzzes twice more against the desk. Then it stops." },
+        { "who": "Ravi", "say": "Read this. SEBI found that 87.7% of individual traders in equity futures and options lost money in 2025-26. Nearly nine in ten. Remember that when someone shows you a screenshot." },
+        { "quiz": "5" }
+      ]
+    },
+    {
+      "title": "The last instalment",
+      "month": 24,
+      "steps": [
+        { "title": true },
+        { "say": "Two years since the letter. Dad's shifts and Mom's tailoring have paid the bank ₹2,40,000. The last ₹60,000 is due this month." },
+        { "who": "me", "say": "My account is at {cash}. Most of that is tuition." },
+        { "who": "Ravi", "say": "Then one last test, before you touch any of it." },
+        { "lesson": "plan" },
+        { "who": "Ravi", "say": "Twenty trades, practice money, charts you have never seen. I'm marking the plan, not the profit. And there's a bad week coming. Can you stop yourself?" },
+        { "task": "finalTrades" },
+        { "quiz": "6" }
+      ]
+    },
+    {
+      "title": "Two years later",
+      "month": 24,
+      "steps": [
+        { "if": { "ending": "high" }, "say": "Evening. You put ₹60,000 on the table.", "ledger": { "label": "Last instalment, paid to the bank", "amount": -60000 } },
+        { "if": { "ending": "high" }, "who": "Mom", "say": "Where did this come from?" },
+        { "if": { "ending": "high" }, "who": "me", "mood": "happy", "say": "Tuition, patience and a lot of small trades." },
+        { "if": { "ending": "high" }, "who": "me", "say": "Mostly tuition. ₹92,000 went in from savings and teaching. {trading} It's all in the book." },
+        { "if": { "ending": "high" }, "who": "Ravi", "mood": "happy", "say": "Your {child} did the hard part. Not the trades. The stopping." },
+        { "if": { "ending": "high" }, "who": "Dad", "say": "Will you teach me to keep that book?" },
+        { "if": { "ending": "high" }, "debt": 0, "say": "The debt is cleared and {cash} is still yours. A few months later Dad opens a small stall, with a red account book beside the till." },
+
+        { "if": { "ending": "mid" }, "say": "Evening. You open your account to pay the ₹60,000. Most of the money is stuck in trades you never planned how to leave." },
+        { "if": { "ending": "mid" }, "who": "me", "mood": "worried", "say": "Twenty-five thousand is free. I thought it would be more.", "ledger": { "label": "Towards the last instalment", "amount": -25000 } },
+        { "if": { "ending": "mid" }, "who": "Mom", "mood": "happy", "say": "It's twenty-five thousand less to find." },
+        { "if": { "ending": "mid" }, "who": "Dad", "say": "We'll do the rest together. Show me in the book where it got stuck." },
+        { "if": { "ending": "mid" }, "debt": 0, "say": "Three months later, salary, tailoring and tuition clear the last ₹35,000." },
+        { "if": { "ending": "mid" }, "who": "Ravi", "say": "Your {child} knows the rules. Now comes the long part, keeping them. Sunday, same time." },
+
+        { "if": { "ending": "low" }, "sound": "stop", "lose": 0.85, "say": "The bad week comes to your real account too." },
+        { "if": { "ending": "low" }, "who": "me", "mood": "worried", "say": "It's gone. Almost all of it. {cash} left." },
+        { "if": { "ending": "low" }, "who": "Dad", "mood": "worried", "say": "I know this feeling. One more month, one more loan, and the shop will turn. I should have told you about it." },
+        { "if": { "ending": "low" }, "who": "Mom", "say": "The bank will spread the last sixty thousand over another year. We've done two. We can do one more." },
+        { "if": { "ending": "low" }, "who": "Ravi", "say": "Bring the book tomorrow. We start again from the day of the tip." },
+        { "end": true }
+      ]
+    }
+  ],
+  "badWeek": {
+    "say": "Three losses in a row. Your hand is already on the quantity box.",
+    "break": {
+      "label": "Take a break",
+      "story": 15,
+      "after": "You shut the screen and walk to the junction and back. The next chart looks like a chart again, not like a debt."
+    },
+    "chase": {
+      "label": "Trade again at once to win it back",
+      "story": -20,
+      "after": "Ravi reaches over and switches off the monitor. \"That is how shops close. Start again from trade one.\""
+    }
+  },
+  "endings": {
+    "high": { "title": "The Green Candle", "text": "Debt cleared, capital kept, and a second account book in the house." },
+    "mid": { "title": "Still Learning", "text": "Debt cleared a few months late. You know the rules. Next is following them on the bad days." },
+    "low": { "title": "The Hard Lesson", "text": "The savings are gone, but the family has a plan and you have another chance to follow yours." }
+  },
+  "finalCard": "Trading is risky. It is not a sure way to repay debt. Never trade with borrowed money."
+}

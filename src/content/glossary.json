@@ -1,0 +1,43 @@
+[
+  { "chapter": 1, "terms": [
+    ["Share", "A small piece of ownership in a company."],
+    ["Exchange", "The marketplace where shares are traded. In India, mainly the NSE and the BSE."],
+    ["Broker", "The firm that passes your orders to the exchange."],
+    ["Demat account", "The account that holds your shares in electronic form."],
+    ["Market order", "Buy or sell now, at the price available."],
+    ["Limit order", "Buy or sell only at your price or better. It may not fill."]
+  ] },
+  { "chapter": 2, "terms": [
+    ["Candle", "A mark showing the open, high, low and close of one period."],
+    ["Wick", "The thin line from the body to the high or the low."],
+    ["Uptrend", "Higher highs and higher lows."],
+    ["Downtrend", "Lower highs and lower lows."],
+    ["Support", "An area where falling prices have often stopped."],
+    ["Resistance", "An area where rising prices have often stopped."]
+  ] },
+  { "chapter": 3, "terms": [
+    ["Stop-loss", "An order that exits your trade if price moves against you."],
+    ["Target", "The price where you plan to take your profit."],
+    ["Position size", "How many shares you buy, worked out from what you can afford to lose."],
+    ["Risk-reward", "What you could lose compared with what you could gain."],
+    ["FOMO", "Fear of missing out. It makes people buy without a plan."]
+  ] },
+  { "chapter": 4, "terms": [
+    ["Moving average", "The average of the last few closes. It smooths the price."],
+    ["RSI", "A number from 0 to 100 that compares recent rises with recent falls."],
+    ["MACD", "The gap between a fast and a slow moving average. It shows momentum."],
+    ["Volume", "How many shares changed hands."]
+  ] },
+  { "chapter": 5, "terms": [
+    ["Forex", "Trading one currency against another."],
+    ["Leverage", "Controlling a large position with a small deposit. It magnifies losses too."],
+    ["Crypto", "A digital asset that trades all day and night, with sharp price swings."],
+    ["Alert List", "RBI's list of unauthorised forex platforms. It is not complete."],
+    ["Scam", "Look for guaranteed returns, pressure, personal accounts and blocked withdrawals."]
+  ] },
+  { "chapter": 6, "terms": [
+    ["Trading plan", "Your rules, written down before you trade."],
+    ["Drawdown", "The fall from your account's highest point."],
+    ["Brokerage and charges", "What every trade costs you, win or lose."]
+  ] }
+]

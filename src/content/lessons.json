@@ -1,0 +1,103 @@
+[
+  {
+    "id": "shares",
+    "chapter": 1,
+    "title": "Shares and the stock market",
+    "beats": [
+      { "text": "A company can split its ownership into small pieces called shares. Buy one, and you own a tiny part of that company.", "show": "grid" },
+      { "text": "In India, shares are traded mainly on two exchanges, the NSE and the BSE. SEBI is the regulator. It writes the rules and watches the players.", "show": "flow", "nodes": [["NSE and BSE", "where shares are traded"], ["SEBI", "the regulator"]] },
+      { "text": "To buy shares you need a broker, a trading account to place orders, and a demat account to hold what you buy.", "show": "flow", "nodes": [["Trading account", "places your order"], ["Broker", "passes it on"], ["Exchange", "finds a seller"], ["Demat account", "holds your shares"]] },
+      { "text": "If more people want to buy than sell, the price tends to rise. If more want to sell, it tends to fall.", "show": "bars", "bars": [["Want to buy", 72, "up"], ["Want to sell", 28, "down"]] },
+      { "text": "A market order buys at whatever price is there now. A limit order waits until the price reaches yours, and may never fill.", "show": "chart", "kind": "support", "levels": [["Your limit price", "support", "ink"]] }
+    ]
+  },
+  {
+    "id": "candle",
+    "chapter": 2,
+    "title": "The candlestick",
+    "beats": [
+      { "text": "Each candle shows one period, such as a day or five minutes. It has four prices: open, high, low and close.", "show": "candle", "ohlc": [100, 114, 94, 109] },
+      { "text": "The thick body runs from open to close. The thin lines above and below are the wicks. They reach the high and the low.", "show": "candle", "ohlc": [100, 114, 94, 109] },
+      { "text": "A green candle closed above its open. A red candle closed below it.", "show": "candle", "ohlc": [109, 114, 94, 98] },
+      { "text": "A long wick shows that price went there and was pushed back. One candle is a clue, not a signal. Read it with the candles around it.", "show": "candle", "ohlc": [100, 117, 98, 102] }
+    ]
+  },
+  {
+    "id": "trends",
+    "chapter": 2,
+    "title": "Trends, support and resistance",
+    "beats": [
+      { "text": "An uptrend makes higher highs and higher lows. Each dip stops above the last one.", "show": "chart", "kind": "uptrend", "swings": ["Higher high", "Higher low"] },
+      { "text": "A downtrend makes lower highs and lower lows. Each bounce gives up sooner.", "show": "chart", "kind": "downtrend", "swings": ["Lower high", "Lower low"] },
+      { "text": "Support is an area where falling prices have often stopped. Resistance is an area where rising prices have often stopped.", "show": "chart", "kind": "support", "levels": [["Resistance", "resistance", "down"], ["Support", "support", "up"]] },
+      { "text": "These are zones, not exact lines, and they can break. When price closes above resistance, that is called a breakout. Some hold. Many don't.", "show": "chart", "kind": "breakout", "levels": [["Old resistance", "resistance", "down"]] }
+    ]
+  },
+  {
+    "id": "stopLoss",
+    "chapter": 3,
+    "title": "Stop-loss and position size",
+    "beats": [
+      { "text": "A stop-loss is an order that exits your trade if price moves against you. It limits the loss, though in a fast market you may get a worse price.", "show": "chart", "kind": "uptrend", "levels": [["Entry", "last", "ink"], ["Stop-loss", "stop", "down"]] },
+      { "text": "Decide how much you can lose before you buy. Say you have ₹20,000 and risk 1%. That is ₹200, and no more.", "show": "bars", "bars": [["Your money: ₹20,000", 100, "ink"], ["At risk: ₹200", 1, "down"]] },
+      { "text": "You buy at ₹250 with a stop at ₹240, so you risk ₹10 a share. ₹200 divided by ₹10 is 20 shares.", "show": "flow", "nodes": [["₹200", "the most you will lose"], ["÷ ₹10", "entry minus stop"], ["= 20 shares", "your position size"]] },
+      { "text": "A target of ₹270 would earn ₹400, twice what you risked. That is a risk-reward of 1 to 2.", "show": "bars", "bars": [["If the stop is hit: −₹200", 50, "down"], ["If the target is hit: +₹400", 100, "up"]] },
+      { "text": "Fear of missing out, or FOMO, makes people skip these sums. If there is no time to work out the size, there is no trade.", "show": "flow", "nodes": [["Stop first", "where am I wrong?"], ["Size second", "how many shares?"], ["Then buy", "or don't"]] }
+    ]
+  },
+  {
+    "id": "indicators",
+    "chapter": 4,
+    "title": "Indicators",
+    "beats": [
+      { "text": "Indicators are calculations made from past price or volume. They describe what has happened. They don't know what happens next.", "show": "chart", "kind": "uptrend" },
+      { "text": "A moving average smooths price. Closes of 100, 102, 104, 103 and 106 average 103. The line follows the trend, a little late.", "show": "chart", "kind": "uptrend", "ind": { "ma": true } },
+      { "text": "RSI runs from 0 to 100. Above 70 is often called overbought and below 30 oversold, but price can stay there for a long time.", "show": "chart", "kind": "uptrend", "ind": { "rsi": true } },
+      { "text": "MACD compares a fast and a slow moving average to show momentum. When the bars shrink, the move is losing speed.", "show": "chart", "kind": "uptrend", "ind": { "macd": true } },
+      { "text": "Volume shows how many shares changed hands. A breakout on heavy volume has more people behind it. None of these predicts the future.", "show": "chart", "kind": "breakout", "ind": { "vol": true } }
+    ]
+  },
+  {
+    "id": "entryExit",
+    "chapter": 4,
+    "title": "When to enter and exit",
+    "beats": [
+      { "text": "Before entering, answer five questions. What is the trend? Where is support or resistance? What confirms the idea? Where is the stop? Where is the target?", "show": "flow", "nodes": [["Trend", "which way?"], ["Level", "support or resistance?"], ["Confirmation", "what backs it up?"], ["Stop", "where am I wrong?"], ["Target", "where do I leave?"]] },
+      { "text": "In an uptrend, one common plan is to wait for a dip, buy near the last higher low, and put the stop just below it.", "show": "chart", "kind": "uptrend", "levels": [["Target", "target", "up"], ["Entry", "last", "ink"], ["Stop-loss", "stop", "down"]] },
+      { "text": "In a downtrend there may be nothing to buy. Skipping a chart is a decision too, and often the best one.", "show": "chart", "kind": "downtrend" },
+      { "text": "Exit when the stop or target is hit, or when your reason for the trade is gone. Never move a stop further away to avoid a loss.", "show": "chart", "kind": "support", "levels": [["Target", "target", "up"], ["Entry", "last", "ink"], ["Stop-loss", "stop", "down"]] }
+    ]
+  },
+  {
+    "id": "forex",
+    "chapter": 5,
+    "title": "Forex and leverage",
+    "beats": [
+      { "text": "Forex is trading one currency against another, such as the US dollar against the rupee. The daily moves are usually small.", "show": "flow", "nodes": [["US dollar", "buy one"], ["Indian rupee", "sell the other"]] },
+      { "text": "Leverage lets you control a large position with a small deposit. At 500 times, ₹1,000 controls ₹5,00,000.", "show": "bars", "bars": [["Your deposit: ₹1,000", 1, "ink"], ["Your position: ₹5,00,000", 100, "down"]] },
+      { "text": "It magnifies losses as much as gains. At 500 times, a move of just 0.2% against you wipes out the whole deposit.", "show": "bars", "bars": [["Move against you: 0.2%", 1, "ink"], ["Deposit lost: 100%", 100, "down"]] },
+      { "text": "In India, forex trading is legal only through authorised persons and platforms, and on recognised exchanges. Sending money to others can break the law.", "show": "flow", "nodes": [["Authorised list", "on it: RBI has authorised it"], ["Alert List", "on it: unauthorised"], ["On neither", "don't assume it is authorised"]] }
+    ]
+  },
+  {
+    "id": "crypto",
+    "chapter": 5,
+    "title": "Crypto",
+    "beats": [
+      { "text": "Crypto is a digital asset that trades all day and night. There is no closing bell, so there is no natural moment to stop.", "show": "flow", "nodes": [["Shares", "a trading day that ends"], ["Crypto", "24 hours, 7 days"]] },
+      { "text": "Prices can swing very sharply. A drop that would be news for a large company can be an ordinary week here.", "show": "chart", "kind": "downtrend" },
+      { "text": "India taxes crypto gains at 30%, plus surcharge and cess, and 1% is deducted at source on transfers. Check the current rules, because they change.", "show": "bars", "bars": [["Your gain", 70, "up"], ["Tax at 30%", 30, "down"]] }
+    ]
+  },
+  {
+    "id": "plan",
+    "chapter": 6,
+    "title": "Plan, drawdown and charges",
+    "beats": [
+      { "text": "A trading plan is written before you trade. What will you buy? How much can you lose on one trade? When do you stop for the day?", "show": "flow", "nodes": [["What", "the setups I take"], ["How much", "1% at most"], ["When I stop", "decided in advance"]] },
+      { "text": "Drawdown is the fall from your account's highest point. From ₹1,00,000 to ₹90,000 is a 10% drawdown, and it takes about 11% to climb back.", "show": "bars", "bars": [["Highest point: ₹1,00,000", 100, "ink"], ["Now: ₹90,000", 90, "down"]] },
+      { "text": "Every trade costs something: brokerage, taxes and exchange charges. In this game it is a flat ₹20. Ten trades that break even still lose ₹200.", "show": "bars", "bars": [["Ten trades: ₹0", 1, "ink"], ["Charges: −₹200", 100, "down"]] },
+      { "text": "You can be wrong more often than right. Four winners at twice your risk and six losers at once your risk still leave you ahead, before charges.", "show": "bars", "bars": [["4 winners × 2 = 8", 100, "up"], ["6 losers × 1 = 6", 75, "down"]] }
+    ]
+  }
+]
