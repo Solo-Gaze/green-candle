@@ -1,0 +1,16 @@
+Copyright (c) 2027 Solo-Gaze. All rights reserved.
+
+You may play Green Candle and read its source code. You may not copy, change,
+share or sell the code, story, lessons, voice, design or artwork without written
+permission from the copyright holder.
+
+These parts belong to others and keep their own terms:
+
+- React, React DOM and Scheduler: MIT License, see public/licenses.txt
+- VT323 lettering: SIL Open Font License 1.1, see src/look/OFL.txt
+
+The voice in the lesson videos (src/voice/) is AI-generated speech made with
+ElevenLabs, not a recording of a person. It is covered by the first paragraph.
+
+Green Candle is for education only. It is not financial advice. It is provided
+as is, without any warranty.

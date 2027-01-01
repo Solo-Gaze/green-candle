@@ -203,7 +203,7 @@ Nine short videos in the Video app. They are drawn live in the browser, not stor
 | 6 | Plan, drawdown and charges |
 
 ### The voice
-One recorded voice reads the nine lesson videos. The story has no narrator: narration and the characters' lines are text on screen. The video player has mute and caption buttons, and Settings and the menu have a switch called "Voice in videos".
+One AI-generated voice reads the nine lesson videos, and the start screen says so. The story has no narrator: narration and the characters' lines are text on screen. The video player has mute and caption buttons, and Settings and the menu have a switch called "Voice in videos".
 
 - Voice: Prashant Nair, from the ElevenLabs voice library, voice id `XWBnHn9U9jH8OYZ1nfdO`, model `eleven_v4`.
 - `voice/script.mjs` writes `voice/lessons.txt` from the game's own text. It also spells out amounts, so ₹1,00,000 is read as "one lakh rupees".

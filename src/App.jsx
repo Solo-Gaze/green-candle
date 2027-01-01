@@ -58,7 +58,7 @@ export default function App() {
           <button className={save ? 'quiet' : 'main'} onClick={() => go('setup')}>New game</button>
           <button className="quiet" onClick={() => go('settings')}>Settings</button>
         </div>
-        <small>For education only, not financial advice. The companies and prices are made up.</small>
+        <small>For education only, not financial advice. The companies and prices are made up. The voice in the videos is AI-generated.</small>
       </div>
     </div>
   )

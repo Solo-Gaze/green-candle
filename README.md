@@ -4,6 +4,8 @@ A browser story game that teaches trading. You are 19, your family owes ₹3,00,
 
 **For education only. This is not financial advice.** All companies and prices are made up.
 
+**[Play it in your browser](https://solo-gaze.github.io/green-candle/)**
+
 ## What is in it
 - A story in six chapters with choices and three endings
 - A trading app with candlestick charts, stop-loss, targets and indicators
@@ -40,6 +42,8 @@ Then open the address it shows.
 
 ## Credits
 - Built with React and Vite
-- Lesson voice: Prashant Nair, from the ElevenLabs voice library
+- Lesson voice: AI-generated with ElevenLabs, using the library voice "Prashant Nair"
 - Lettering: VT323, under the SIL Open Font License (`src/look/OFL.txt`)
 
+## License
+All rights reserved, see [LICENSE](LICENSE). You may play the game and read the code. Ask before you reuse any of it.
